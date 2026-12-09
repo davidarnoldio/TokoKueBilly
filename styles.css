@@ -1432,15 +1432,25 @@ dialog.order-modal {
   padding: 0;
   max-width: 500px;
   width: calc(100% - 32px);
+  max-height: 90vh;
+  max-height: 90dvh;
   background: var(--bg-surface);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.order-modal[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 dialog.order-modal::backdrop {
   background: rgba(30, 20, 16, 0.65);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .modal-header {
@@ -1450,6 +1460,7 @@ dialog.order-modal::backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-shrink: 0;
 }
 
 .modal-title {
@@ -1478,6 +1489,8 @@ dialog.order-modal::backdrop {
 
 .modal-body {
   padding: 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .order-product-preview {
